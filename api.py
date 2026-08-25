@@ -115,8 +115,14 @@ class TextRequest(BaseModel):
     text: str
 
 @app.get("/")
+@app.get("/health")
 def root():
-    return {"message": "Sentimen Analisis API is running"}
+    return {
+        "status": "online",
+        "message": "Sentimen Analisis API is running",
+        "models": ["Multinomial Naive Bayes", "Support Vector Machine (SVM)", "Soft Voting Ensemble"],
+        "classes": CLASSES
+    }
 
 @app.post("/predict/text")
 async def predict_text(req: TextRequest):
@@ -127,6 +133,14 @@ async def predict_text(req: TextRequest):
     return {
         "text": req.text,
         "clean_text": clean,
+        "steps": {
+            "cleaning": steps.get("Cleaning", ""),
+            "case_folding": steps.get("Case Folding", ""),
+            "normalization": steps.get("Normalisasi", ""),
+            "tokenization": steps.get("Tokenisasi", []),
+            "negation_handling": steps.get("Negation Handling", []),
+            "stopword_removal": steps.get("Stopword Removal", [])
+        },
         "results": {
             "nb": r_nb,
             "svm": r_svm,
@@ -138,7 +152,12 @@ async def predict_text(req: TextRequest):
 async def get_csv_columns(file: UploadFile = File(...)):
     contents = await file.read()
     df = read_csv_auto(io.BytesIO(contents))
-    return {"columns": list(df.columns)}
+    return {
+        "columns": list(df.columns),
+        "total_rows": len(df),
+        "preview": df.fillna("").head(5).to_dict(orient="records")
+    }
+
 
 @app.post("/predict/csv")
 async def predict_csv(file: UploadFile = File(...), text_column: str = Form(...)):
