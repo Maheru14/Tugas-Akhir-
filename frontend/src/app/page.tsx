@@ -1,9 +1,16 @@
 "use client";
 import React, { useState } from "react";
 
-const API_BASE = "http://localhost:8000";
+const getApiBase = () => {
+  if (process.env.NEXT_PUBLIC_API_URL) return process.env.NEXT_PUBLIC_API_URL;
+  if (typeof window !== "undefined" && window.location.hostname) {
+    return `http://${window.location.hostname}:8000`;
+  }
+  return "http://localhost:8000";
+};
 
 export default function Home() {
+  const API_BASE = getApiBase();
   const [activeTab, setActiveTab] = useState("predict-text");
 
   // Tab 1: Prediksi Teks Tunggal

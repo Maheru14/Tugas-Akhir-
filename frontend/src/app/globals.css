@@ -231,6 +231,30 @@ textarea {
 }
 
 @media (max-width: 768px) {
+  .container {
+    padding: 1.5rem 1rem 3rem 1rem;
+  }
+  .header h1 {
+    font-size: 1.85rem;
+  }
+  .header p {
+    font-size: 0.95rem;
+  }
+  .navbar {
+    margin-bottom: 1.75rem;
+  }
+  .nav-pill {
+    width: 100%;
+    border-radius: 16px;
+    padding: 0.25rem;
+  }
+  .nav-item {
+    flex: 1;
+    text-align: center;
+    padding: 0.55rem 0.4rem;
+    font-size: 0.8rem;
+    border-radius: 12px;
+  }
   .grid-3, .grid-2 {
     grid-template-columns: 1fr;
   }
